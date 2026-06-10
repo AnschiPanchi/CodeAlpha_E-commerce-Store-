@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeAlpha Store — Shop Electronics, Fashion, Sports & More</title>
+    <meta name="description" content="Shop the best deals on electronics, fashion, footwear, sports gear, books, and more. Fast checkout, secure payments, and curated collections." />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script defer src="/assets/js/store.js"></script>
+  </head>
+  <body>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+      <div class="container navbar-inner">
+        <a href="/" class="navbar-brand">
+          <span class="logo-icon">⚡</span>
+          <div>
+            <span>CodeAlpha</span>
+            <span class="tagline">Explore Plus ✦</span>
+          </div>
+        </a>
+
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search for products, brands, and more..." />
+          <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="nav-btn" id="navAuthBtn" title="Account">
+            <span class="icon">👤</span>
+            <span class="label" id="navAuthLabel">Login</span>
+          </button>
+          <button class="nav-btn btn-danger hidden" id="navLogoutBtn" title="Log out">
+            <span class="label">Logout</span>
+          </button>
+          <button class="nav-btn" id="navCartBtn" title="Open cart">
+            <span class="icon">🛒</span>
+            <span class="label">Cart</span>
+            <span class="badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Category Bar ── -->
+    <div class="category-bar" id="categoryBar">
+      <div class="container category-bar-inner" id="categoryBarInner">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </div>
+
+    <!-- ── Hero Banner ── -->
+    <header class="hero-banner" id="heroBanner">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">🔥 Big Savings Days</div>
+          <h1>Discover Deals<br/>You'll Love</h1>
+          <p>Shop curated products across electronics, fashion, sports, books, and more — with secure checkout and fast delivery.</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value" id="heroProductCount">0+</div>
+              <div class="hero-stat-label">Products</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">8</div>
+              <div class="hero-stat-label">Categories</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">24/7</div>
+              <div class="hero-stat-label">Support</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-cards" id="heroCards">
+          <!-- Populated by JS with top 4 products -->
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Main Content ── -->
+    <main>
+      <!-- Top Picks Section (horizontal scroll) -->
+      <div class="container" style="padding-top:16px;">
+        <div class="product-section" id="topPicksSection">
+          <div class="product-section-header">
+            <div>
+              <div class="product-section-title">🔥 Top Picks For You</div>
+              <div class="product-section-subtitle">Based on trending products</div>
+            </div>
+          </div>
+          <div class="product-scroll" id="topPicksScroll">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Deals Section (horizontal scroll) -->
+      <div class="container">
+        <div class="product-section" id="dealsSection">
+          <div class="product-section-header">
+            <div>
+              <div class="product-section-title">⚡ Best Deals</div>
+              <div class="product-section-subtitle">Great prices on popular items</div>
+            </div>
+          </div>
+          <div class="product-scroll" id="dealsScroll">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- All Products Grid -->
+      <section class="all-products-section" id="catalog">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">All Products</h2>
+              <p class="section-subtitle" id="productsStatus">Loading products...</p>
+            </div>
+          </div>
+
+          <div class="category-filter" id="categoryFilter">
+            <button class="filter-btn active" data-category="all">All</button>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>About</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+            <a href="#">Corporate Info</a>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <a href="#">Payments</a>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h4>Policy</h4>
+            <a href="#">Return Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Security</a>
+            <a href="#">Privacy</a>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 CodeAlpha Store — Built with Express, MongoDB & Vanilla JS &nbsp;|&nbsp; E-Commerce Demo Project</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ── Cart Drawer ── -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <h2>🛒 My Cart</h2>
+        <button class="btn-icon" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItems">
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <p>Your cart is empty</p>
+        </div>
+      </div>
+      <div class="drawer-footer" id="cartFooter">
+        <div class="cart-summary">
+          <span class="cart-summary-label">Total</span>
+          <span class="cart-summary-total" id="cartTotal">$0.00</span>
+        </div>
+        <form id="checkoutForm" class="checkout-form hidden">
+          <label>
+            Full name
+            <input type="text" name="shippingName" class="form-input" placeholder="John Doe" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="shippingEmail" class="form-input" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Shipping address
+            <textarea name="shippingAddress" class="form-input" rows="2" placeholder="Your shipping address" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-warning" style="width:100%">Place Order</button>
+        </form>
+        <button class="btn btn-primary" id="checkoutToggleBtn" style="width:100%">Proceed to Checkout</button>
+      </div>
+    </aside>
+
+    <!-- ── Auth Modal ── -->
+    <div class="modal-overlay" id="authOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>👤 Account</h2>
+          <button class="btn-icon" id="closeAuthBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign in</button>
+            <button class="auth-tab" data-tab="register">Register</button>
+          </div>
+          <div class="auth-form-panel active" id="loginPanel">
+            <form id="loginForm" class="auth-form">
+              <label>Email <input type="email" name="email" class="form-input" placeholder="you@example.com" required /></label>
+              <label>Password <input type="password" name="password" class="form-input" placeholder="••••••••" required /></label>
+              <button type="submit" class="btn btn-primary" style="width:100%">Sign in</button>
+            </form>
+          </div>
+          <div class="auth-form-panel" id="registerPanel">
+            <form id="registerForm" class="auth-form">
+              <label>Name <input type="text" name="name" class="form-input" placeholder="Your name" required /></label>
+              <label>Email <input type="email" name="email" class="form-input" placeholder="you@example.com" required /></label>
+              <label>Password <input type="password" name="password" class="form-input" placeholder="Create a password" required /></label>
+              <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Toast Container ── -->
+    <div class="toast-container" id="toastContainer"></div>
+
+  </body>
+</html>

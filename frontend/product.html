@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details | CodeAlpha Store</title>
+    <meta name="description" content="View product details, check availability, and add to your cart." />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script defer src="/assets/js/product.js"></script>
+  </head>
+  <body>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+      <div class="container navbar-inner">
+        <a href="/" class="navbar-brand">
+          <span class="logo-icon">⚡</span>
+          <div>
+            <span>CodeAlpha</span>
+            <span class="tagline">Explore Plus ✦</span>
+          </div>
+        </a>
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products, brands, and more..." disabled />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="navbar-actions">
+          <button class="nav-btn" id="navAuthBtn" title="Account">
+            <span class="icon">👤</span>
+            <span class="label" id="navAuthLabel">Login</span>
+          </button>
+          <button class="nav-btn btn-danger hidden" id="navLogoutBtn" title="Log out">
+            <span class="label">Logout</span>
+          </button>
+          <button class="nav-btn" id="navCartBtn" title="Open cart">
+            <span class="icon">🛒</span>
+            <span class="label">Cart</span>
+            <span class="badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Product Detail ── -->
+    <section class="product-page">
+      <div class="container">
+        <a href="/" class="back-link">
+          <span class="arrow">←</span> Back to catalog
+        </a>
+        <div id="productDetails">
+          <!-- Skeleton loader -->
+          <div class="product-detail">
+            <div class="skeleton skeleton-swatch"></div>
+            <div class="product-detail-info">
+              <div class="skeleton skeleton-text md" style="width:120px"></div>
+              <div class="skeleton skeleton-text lg"></div>
+              <div class="skeleton skeleton-text" style="width:90%"></div>
+              <div class="skeleton skeleton-text" style="width:70%"></div>
+              <div class="skeleton skeleton-text md" style="width:140px; margin-top:20px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 CodeAlpha Store — Built with Express, MongoDB & Vanilla JS</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ── Cart Drawer ── -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <h2>🛒 My Cart</h2>
+        <button class="btn-icon" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItems">
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <p>Your cart is empty</p>
+        </div>
+      </div>
+      <div class="drawer-footer" id="cartFooter">
+        <div class="cart-summary">
+          <span class="cart-summary-label">Total</span>
+          <span class="cart-summary-total" id="cartTotal">$0.00</span>
+        </div>
+        <a href="/" class="btn btn-primary" style="width:100%;text-align:center">Continue Shopping</a>
+      </div>
+    </aside>
+
+    <!-- ── Auth Modal ── -->
+    <div class="modal-overlay" id="authOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>👤 Account</h2>
+          <button class="btn-icon" id="closeAuthBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign in</button>
+            <button class="auth-tab" data-tab="register">Register</button>
+          </div>
+          <div class="auth-form-panel active" id="loginPanel">
+            <form id="loginForm" class="auth-form">
+              <label>Email <input type="email" name="email" class="form-input" placeholder="you@example.com" required /></label>
+              <label>Password <input type="password" name="password" class="form-input" placeholder="••••••••" required /></label>
+              <button type="submit" class="btn btn-primary" style="width:100%">Sign in</button>
+            </form>
+          </div>
+          <div class="auth-form-panel" id="registerPanel">
+            <form id="registerForm" class="auth-form">
+              <label>Name <input type="text" name="name" class="form-input" placeholder="Your name" required /></label>
+              <label>Email <input type="email" name="email" class="form-input" placeholder="you@example.com" required /></label>
+              <label>Password <input type="password" name="password" class="form-input" placeholder="Create a password" required /></label>
+              <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Toast Container ── -->
+    <div class="toast-container" id="toastContainer"></div>
+
+  </body>
+</html>
